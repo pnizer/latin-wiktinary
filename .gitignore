@@ -1,0 +1,15 @@
+# Large source data (never commit)
+raw-wiktextract-data-latin.jsonl
+
+# Generated indices
+index/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Node dependencies for the Ink TUI
+ink-cli/node_modules/
+
+# macOS metadata
+.DS_Store

@@ -1,0 +1,324 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.org/schemas/latin-wiktextract.schema.json",
+  "title": "Wiktionary Latin Word Entry",
+  "type": "object",
+  "additionalProperties": true,
+  "required": ["word", "lang", "lang_code"],
+  "properties": {
+    "word": { "type": "string" },
+    "pos": { "type": "string" },
+    "lang": { "type": "string" },
+    "lang_code": { "type": "string" },
+
+    "senses": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/Sense" }
+    },
+
+    "forms": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/Form" }
+    },
+
+    "sounds": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/Sound" }
+    },
+
+    "categories": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+
+    "topics": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+
+    "translations": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/Translation" }
+    },
+
+    "etymology_text": { "type": "string" },
+    "etymology_number": { "type": "integer" },
+
+    "etymology_templates": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/Template" }
+    },
+
+    "descendants": {
+      "type": "array",
+      "items": {
+        "oneOf": [
+          { "$ref": "#/$defs/DescendantLine" },
+          { "$ref": "#/$defs/LanguageNode" }
+        ]
+      }
+    },
+
+    "synonyms": { "$ref": "#/$defs/LinkageList" },
+    "antonyms": { "$ref": "#/$defs/LinkageList" },
+    "hypernyms": { "$ref": "#/$defs/LinkageList" },
+    "holonyms": { "$ref": "#/$defs/LinkageList" },
+    "meronyms": { "$ref": "#/$defs/LinkageList" },
+    "derived": { "$ref": "#/$defs/LinkageList" },
+    "related": { "$ref": "#/$defs/LinkageList" },
+    "coordinate_terms": { "$ref": "#/$defs/LinkageList" },
+
+    "wikidata": {
+      "oneOf": [
+        { "type": "string" },
+        { "type": "array", "items": { "type": "string" } },
+        { "type": "null" }
+      ]
+    },
+    "wiktionary": { "type": "string" },
+
+    "head_templates": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/Template" }
+    },
+    "inflection_templates": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/Template" }
+    }
+  },
+
+  "$defs": {
+    "Sense": {
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "glosses": { "type": "array", "items": { "type": "string" } },
+        "raw_glosses": { "type": "array", "items": { "type": "string" } },
+        "tags": { "type": "array", "items": { "type": "string" } },
+        "categories": { "type": "array", "items": { "type": "string" } },
+        "topics": { "type": "array", "items": { "type": "string" } },
+
+        "alt_of": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/WordRef" }
+        },
+        "form_of": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/WordRef" }
+        },
+
+        "translations": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/Translation" }
+        },
+
+        "synonyms": { "$ref": "#/$defs/LinkageList" },
+        "antonyms": { "$ref": "#/$defs/LinkageList" },
+        "hypernyms": { "$ref": "#/$defs/LinkageList" },
+        "holonyms": { "$ref": "#/$defs/LinkageList" },
+        "meronyms": { "$ref": "#/$defs/LinkageList" },
+        "derived": { "$ref": "#/$defs/LinkageList" },
+        "related": { "$ref": "#/$defs/LinkageList" },
+        "coordinate_terms": { "$ref": "#/$defs/LinkageList" },
+
+        "senseid": { "type": "array", "items": { "type": "string" } },
+        "wikidata": { "type": "array", "items": { "type": "string" } },
+        "wikipedia": { "type": "array", "items": { "type": "string" } },
+
+        "examples": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/Example" }
+        },
+        "english": { "type": "string" },
+
+        "links": {
+          "type": "array",
+          "items": {
+            "oneOf": [
+              { "type": "string" },
+              {
+                "type": "array",
+                "items": { "type": "string" },
+                "minItems": 2,
+                "maxItems": 2
+              }
+            ]
+          }
+        }
+      }
+    },
+
+    "Form": {
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "form": { "type": "string" },
+        "tags": { "type": "array", "items": { "type": "string" } },
+        "ipa": { "type": "string" },
+        "roman": { "type": "string" },
+        "source": {
+          "oneOf": [
+            { "type": "string" },
+            { "type": "array", "items": { "type": "string" } }
+          ]
+        }
+      }
+    },
+
+    "Sound": {
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "ipa": { "type": "string" },
+        "enpr": { "type": "string" },
+        "audio": { "type": "string" },
+        "ogg_url": { "type": "string", "format": "uri" },
+        "mp3_url": { "type": "string", "format": "uri" },
+        "audio-ipa": { "type": "string" },
+        "homophones": { "type": "array", "items": { "type": "string" } },
+        "hyphenation": { "type": "array", "items": { "type": "string" } },
+        "tags": { "type": "array", "items": { "type": "string" } },
+        "text": { "type": "string" },
+        "note": { "type": "string" }
+      }
+    },
+
+    "Translation": {
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "alt": { "type": "string" },
+        "code": { "type": "string" },
+        "english": { "type": "string" },
+        "lang": { "type": "string" },
+        "note": { "type": "string" },
+        "roman": { "type": "string" },
+        "sense": { "type": "string" },
+        "tags": { "type": "array", "items": { "type": "string" } },
+        "taxonomic": { "type": "string" },
+        "word": { "type": "string" }
+      }
+    },
+
+    "Template": {
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "name": { "type": "string" },
+        "args": {
+          "type": "object",
+          "additionalProperties": {
+            "oneOf": [
+              { "type": "string" },
+              { "type": "number" },
+              { "type": "boolean" },
+              { "type": "null" }
+            ]
+          }
+        },
+        "expansion": { "type": "string" }
+      }
+    },
+
+    "Example": {
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "text": { "type": "string" },
+        "ref": { "type": "string" },
+        "english": { "type": "string" },
+        "type": { "type": "string" },
+        "roman": { "type": "string" },
+        "note": { "type": "string" },
+        "translation": { "type": "string" },
+        "bold_text_offsets": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "items": { "type": "integer" },
+            "minItems": 2,
+            "maxItems": 2
+          }
+        },
+        "bold_translation_offsets": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "items": { "type": "integer" },
+            "minItems": 2,
+            "maxItems": 2
+          }
+        }
+      }
+    },
+
+    "Linkage": {
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "alt": { "type": "string" },
+        "english": { "type": "string" },
+        "roman": { "type": "string" },
+        "sense": { "type": "string" },
+        "tags": { "type": "array", "items": { "type": "string" } },
+        "taxonomic": { "type": "string" },
+        "topics": { "type": "array", "items": { "type": "string" } },
+        "word": { "type": "string" }
+      }
+    },
+
+    "LinkageList": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/Linkage" }
+    },
+
+    "WordRef": {
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "word": { "type": "string" },
+        "extra": { "type": "string" },
+        "roman": { "type": "string" }
+      },
+      "required": ["word"]
+    },
+
+    "DescendantLine": {
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "depth": { "type": "integer" },
+        "templates": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/Template" }
+        },
+        "text": { "type": "string" }
+      }
+    },
+
+    "LanguageNode": {
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "lang": { "type": "string" },
+        "lang_code": { "type": "string" },
+        "word": { "type": "string" },
+        "raw_tags": { "type": "array", "items": { "type": "string" } },
+        "descendants": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": true,
+            "properties": {
+              "lang": { "type": "string" },
+              "lang_code": { "type": "string" },
+              "word": { "type": "string" },
+              "raw_tags": { "type": "array", "items": { "type": "string" } }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
